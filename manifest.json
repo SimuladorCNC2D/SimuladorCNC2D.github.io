@@ -1,9 +1,9 @@
 {
   "name": "Simulador de Código G (CNC 2D)",
   "short_name": "Simulador CNC",
-  "id": "/",
-  "start_url": "/",
-  "scope": "/",
+  "id": "/index.html",
+  "start_url": "/index.html",
+  "scope": "/index.html",
   "display": "standalone",
   "background_color": "#07130c",
   "theme_color": "#07130c",
