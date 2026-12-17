@@ -478,6 +478,7 @@
         .editor-textarea::-webkit-scrollbar-thumb, .console-box::-webkit-scrollbar-thumb { background:var(--border-color); border-radius:3px; }
         .editor-textarea::-webkit-scrollbar-thumb:hover, .console-box::-webkit-scrollbar-thumb:hover { background:var(--text-muted); }
     </style>
+<link rel="manifest" href="manifest.json">
 </head>
 <body>
     <div class="sky-overlay" id="skyOverlay"></div>
@@ -2321,5 +2322,8 @@ M30;</textarea>
             });
         });
     </script>
+<script>
+if ('serviceWorker' in navigator && location.protocol !== 'file:') { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+</script>
 </body>
 </html>
