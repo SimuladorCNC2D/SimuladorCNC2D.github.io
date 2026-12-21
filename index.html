@@ -478,12 +478,11 @@
         .editor-textarea::-webkit-scrollbar-thumb, .console-box::-webkit-scrollbar-thumb { background:var(--border-color); border-radius:3px; }
         .editor-textarea::-webkit-scrollbar-thumb:hover, .console-box::-webkit-scrollbar-thumb:hover { background:var(--text-muted); }
     /* Pantalla completa / notch: usar todo el ancho y respetar las zonas seguras */
-html { padding: calc(env(safe-area-inset-top) + 8px) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-html { padding: calc(env(safe-area-inset-top) + 8px) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
-@supports (height: 100dvh) { body { height: calc(100dvh - env(safe-area-inset-top) - 8px - env(safe-area-inset-bottom)); } }
-@supports (height: 100dvh) { body { height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)); } }
-/* En pantalla completa el notch queda a un lado: se reserva solo parte de su ancho (0.5 = la mitad; 0 = nada, 1 = todo) */
-html:fullscreen { padding-left: calc(env(safe-area-inset-left) * 0.75); padding-right: calc(env(safe-area-inset-right) * 0.75); }
+/* Márgenes del notch: arriba = notch - 20px (nunca negativo); costados en pantalla completa = 0.65 del notch */
+html { --top: max(0px, calc(env(safe-area-inset-top) - 20px)); padding: var(--top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+body { height: calc(100vh - var(--top) - env(safe-area-inset-bottom)); }
+@supports (height: 100dvh) { body { height: calc(100dvh - var(--top) - env(safe-area-inset-bottom)); } }
+html:fullscreen { padding-left: calc(env(safe-area-inset-left) * 0.65); padding-right: calc(env(safe-area-inset-right) * 0.65); }
 #btnFullscreen[hidden], #fsSep[hidden] { display: none !important; }
 #btnFullscreen svg { width: 16px; height: 16px; }
 </style>
