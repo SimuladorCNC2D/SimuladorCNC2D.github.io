@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title id="pageTitle">Simulador de Código G (CNC 2D) v2.0.38 FrancOS 2.1</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Cdefs%3E%3CradialGradient id=%22s%22 cx=%22.35%22 cy=%22.3%22 r=%22.8%22%3E%3Cstop offset=%220%22 stop-color=%22%23ffffff%22/%3E%3Cstop offset=%22.45%22 stop-color=%22%23b9bcc4%22/%3E%3Cstop offset=%221%22 stop-color=%22%234b4e57%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%2307130c%22/%3E%3Crect x=%222%22 y=%222%22 width=%2260%22 height=%2260%22 rx=%2212%22 fill=%22none%22 stroke=%22%2300ff66%22 stroke-opacity=%22.35%22 stroke-width=%222%22/%3E%3Cg transform=%22translate%284 -2%29%22%3E%3Cpath d=%22M15 44V20h20l14 14v10H29%22 fill=%22none%22 stroke=%22%2300ff66%22 stroke-width=%225%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M15 32v24M3 44h24%22 stroke=%22%23ff4a1c%22 stroke-width=%223.2%22 stroke-linecap=%22round%22/%3E%3Ccircle cx=%2215%22 cy=%2244%22 r=%226.5%22 fill=%22url%28%23s%29%22 stroke=%22%232a2c33%22 stroke-width=%221.2%22/%3E%3Cpath d=%22M12.6 41.8l4.8 4.4M17.4 41.8l-4.8 4.4%22 stroke=%22%233a3d46%22 stroke-width=%221.1%22 stroke-linecap=%22round%22 opacity=%22.35%22/%3E%3C/g%3E%3C/svg%3E">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -477,7 +477,13 @@
         .editor-textarea::-webkit-scrollbar-track, .console-box::-webkit-scrollbar-track { background:transparent; }
         .editor-textarea::-webkit-scrollbar-thumb, .console-box::-webkit-scrollbar-thumb { background:var(--border-color); border-radius:3px; }
         .editor-textarea::-webkit-scrollbar-thumb:hover, .console-box::-webkit-scrollbar-thumb:hover { background:var(--text-muted); }
-    </style>
+    /* Pantalla completa / notch: usar todo el ancho y respetar las zonas seguras */
+html { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+body { height: calc(100vh - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+@supports (height: 100dvh) { body { height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom)); } }
+#btnFullscreen[hidden], #fsSep[hidden] { display: none !important; }
+#btnFullscreen svg { width: 16px; height: 16px; }
+</style>
 <link rel="manifest" href="manifest.json">
 </head>
 <body>
@@ -594,6 +600,8 @@ M30;</textarea>
             <a id="footerAbout" onclick="abrirModal('about')">Acerca de</a>
         </div>
         <div class="footer-right">
+            <a id="btnFullscreen" class="footer-icon" role="button" tabindex="0" aria-label="Pantalla completa" title="Pantalla completa" style="cursor:pointer" hidden><svg id="fsIcon" viewBox="0 0 16 16"><path d="M1 1h5v1.5H2.5V6H1V1zm9 0h5v5h-1.5V2.5H10V1zM1 10h1.5v3.5H6V15H1v-5zm12.5 0H15v5h-5v-1.5h3.5V10z"/></svg></a>
+            <span class="separator" id="fsSep" hidden>|</span>
             <a id="footerRecs" onclick="abrirModal('recs')">Páginas recomendadas</a>
             <span class="separator">|</span>
             <a href="https://github.com/SimuladorCNC2D" target="_blank" class="footer-icon" aria-label="GitHub">
@@ -2324,6 +2332,33 @@ M30;</textarea>
     </script>
 <script>
 if ('serviceWorker' in navigator && location.protocol !== 'file:') { window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); }); }
+</script>
+<script>
+/* Botón de pantalla completa: oculta las barras del sistema solo cuando el usuario lo pide */
+(function () {
+  var b = document.getElementById('btnFullscreen'), s = document.getElementById('fsSep'), ic = document.getElementById('fsIcon');
+  var EXP = 'M1 1h5v1.5H2.5V6H1V1zm9 0h5v5h-1.5V2.5H10V1zM1 10h1.5v3.5H6V15H1v-5zm12.5 0H15v5h-5v-1.5h3.5V10z';
+  var COL = 'M5.5 1H7v5H2V4.5h3.5V1zM9 1h1.5v3.5H14V6H9V1zM2 10h5v5H5.5v-3.5H2V10zm7 0h5v1.5h-3.5V15H9v-5z';
+  var T = { es: ['Pantalla completa', 'Salir de pantalla completa'], en: ['Full screen', 'Exit full screen'] };
+  function inFs() { return !!document.fullscreenElement; }
+  function refresh() {
+    var l = (document.getElementById('langSelector') || {}).dataset; l = (l && l.lang === 'en') ? 'en' : 'es';
+    var t = T[l][inFs() ? 1 : 0]; b.title = t; b.setAttribute('aria-label', t);
+    ic.firstElementChild.setAttribute('d', inFs() ? COL : EXP);
+  }
+  if (!document.fullscreenEnabled || !document.documentElement.requestFullscreen) return;
+  b.hidden = false; s.hidden = false; refresh();
+  function toggle() {
+    try {
+      if (inFs()) { document.exitFullscreen(); }
+      else { var p = document.documentElement.requestFullscreen({ navigationUI: 'hide' }); if (p && p.catch) p.catch(function () {}); }
+    } catch (e) {}
+  }
+  b.addEventListener('click', toggle);
+  b.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  document.addEventListener('fullscreenchange', refresh);
+  var mo = new MutationObserver(refresh); var ls = document.getElementById('langSelector'); if (ls) mo.observe(ls, { attributes: true, attributeFilter: ['data-lang'] });
+})();
 </script>
 </body>
 </html>
