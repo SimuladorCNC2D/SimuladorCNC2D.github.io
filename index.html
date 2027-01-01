@@ -182,6 +182,7 @@
         .btn-step:hover { filter: brightness(1.1); }
         .btn-reset { background: #6c757d; color: #fff; }
         .btn-reset:hover { filter: brightness(1.1); }
+        .ico-reset { vertical-align: -0.15em; }
         .speed-control { display: flex; align-items: center; gap: 10px; background: var(--bg-editor); padding: 8px 12px; border-radius: 4px; border: 1px solid var(--border-color); transition: background .3s,border-color .3s; }
         .speed-label { font-size: 12px; font-weight: bold; color: var(--text-muted); white-space: nowrap; }
         .speed-label span { color: var(--text-main); font-weight: 700; }
@@ -538,7 +539,7 @@ M30;</textarea>
             <div class="simulation-controls">
                 <button class="btn-play" id="btnPlay" onclick="toggleSimulacion()">▶ Play</button>
                 <button class="btn-step" onclick="ejecutarPaso()">⏭ Paso a Paso</button>
-                <button class="btn-reset" onclick="reiniciarSimulacion()">⮎ Reiniciar</button>
+                <button class="btn-reset" onclick="reiniciarSimulacion()"><svg class="ico-reset" viewBox="0 0 24 24" width="1.05em" height="1.05em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg> Reiniciar</button>
             </div>
 
             <div class="speed-control">
@@ -664,7 +665,7 @@ M30;</textarea>
                 btnPlay: '▶ Play',
                 btnPause: '⏸ Pausa',
                 btnStep: '⏭ Paso a Paso',
-                btnReset: '⮎ Reiniciar',
+                btnReset: '<svg class="ico-reset" viewBox="0 0 24 24" width="1.05em" height="1.05em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg> Reiniciar',
                 btnTraceAll: '▶ Trazar Todo',
                 speedLabel: 'Vel:',
                 limitsLabel: 'Límites:',
@@ -753,7 +754,7 @@ M30;</textarea>
                 btnPlay: '▶ Play',
                 btnPause: '⏸ Pause',
                 btnStep: '⏭ Step',
-                btnReset: '⮎ Reset',
+                btnReset: '<svg class="ico-reset" viewBox="0 0 24 24" width="1.05em" height="1.05em" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg> Reset',
                 btnTraceAll: '▶ Trace All',
                 speedLabel: 'Speed:',
                 limitsLabel: 'Limits:',
@@ -848,7 +849,7 @@ M30;</textarea>
             // Botones
             document.getElementById('btnPlay').textContent = simulandoActivo ? t.btnPause : t.btnPlay;
             document.querySelector('.btn-step').textContent = t.btnStep;
-            document.querySelector('.btn-reset').textContent = t.btnReset;
+            document.querySelector('.btn-reset').innerHTML = t.btnReset;
             document.querySelector('.btn-trazar-todo').textContent = t.btnTraceAll;
             document.querySelector('.speed-label').innerHTML = t.speedLabel + ' <span id="speedVal">' + document.getElementById('speedVal').textContent + '</span>';
             document.getElementById('btnSoftLimits').textContent = softLimitsActivos ? t.limitsOn : t.limitsOff;
